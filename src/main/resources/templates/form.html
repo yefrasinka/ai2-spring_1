@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj osobę</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 4px 0;
+            border-radius: 4px;
+            border: 1px solid #aaa;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+        }
+        button {
+            padding: 10px 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1e7e34;
+        }
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 16px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a.button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Dodaj nową osobę</h1>
+
+<form th:action="@{/add}" th:object="${person}" method="post">
+
+    <label for="firstName">Imię:</label>
+    <input type="text" id="firstName" th:field="*{firstName}">
+    <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error"></div>
+
+    <label for="familyName">Nazwisko:</label>
+    <input type="text" id="familyName" th:field="*{familyName}">
+    <div th:if="${#fields.hasErrors('familyName')}" th:errors="*{familyName}" class="error"></div>
+
+    <button type="submit">Zapisz</button>
+</form>
+
+<a href="/" class="button">Powrót do listy</a>
+
+</body>
+</html>
